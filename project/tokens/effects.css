@@ -1,0 +1,27 @@
+:root {
+  /* ── Shadows (warm ink, never gray) ───────────── */
+  --shadow-float: 0 10px 30px rgba(33, 29, 22, 0.08);   /* floating tiles */
+  --shadow-hover: 0 12px 28px rgba(33, 29, 22, 0.1);    /* tile hover */
+  --shadow-card: 0 30px 70px rgba(33, 29, 22, 0.14);    /* app frame */
+  --shadow-badge: 0 14px 30px rgba(33, 29, 22, 0.25);   /* dark floating badge */
+
+  /* ── Motion ───────────────────────────────────── */
+  --ease-rise: cubic-bezier(0.2, 0.7, 0.2, 1);  /* entrances, 0.9s */
+  --transition-hover: 0.25s;                     /* transform + shadow on hover */
+  /* Parallax: elements translateY(calc(var(--sy,0) * <depth>px)),
+     --sy = window.scrollY × motion (default 0.6). Depths −0.34…−0.05. */
+
+  /* ── Washes & scrims ──────────────────────────── */
+  --wash-sky: linear-gradient(to bottom, rgba(88,152,193,0.16), rgba(88,152,193,0.05) 38%, rgba(245,241,232,0) 62%);
+  --wash-accent: radial-gradient(60% 50% at 50% 20%, rgba(180,85,45,0.06), transparent);
+  --scrim-photo: linear-gradient(to bottom, rgba(24,16,10,0.42), rgba(24,16,10,0.18) 45%, rgba(24,16,10,0.5));
+}
+
+@keyframes rise {
+  from { opacity: 0; transform: translateY(28px); }
+  to   { opacity: 1; transform: translateY(0); }
+}
+@keyframes floaty {
+  0%, 100% { transform: translateY(0); }
+  50%      { transform: translateY(-10px); }
+}

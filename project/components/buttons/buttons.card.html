@@ -1,0 +1,14 @@
+<!-- @dsCard group="Components" viewport="700x150" subtitle="Primary / accent / outline · md + sm · hover = terracotta swap" name="Buttons" -->
+<!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../../styles.css">
+<style>body{margin:0;font-family:var(--font-body);background:var(--paper);padding:20px 24px;display:flex;gap:12px;align-items:center;flex-wrap:wrap}
+.btn{border-radius:var(--radius-pill);border:1px solid transparent;font-weight:600;font-family:var(--font-body);cursor:pointer;font-size:15px;padding:15px 28px;transition:background .2s,color .2s}
+.p{background:var(--ink);color:var(--on-dark)}.p:hover{background:var(--terracotta);color:#fff}
+.a{background:var(--terracotta);color:#fff}.a:hover{background:var(--ink);color:var(--on-dark)}
+.o{background:transparent;color:var(--ink);border-color:var(--border-outline-btn)}.o:hover{opacity:.85}
+.sm{font-size:14px;padding:10px 20px}</style></head><body>
+<button class="btn p">Request early access</button>
+<button class="btn a">Request early access</button>
+<button class="btn o">Join the waitlist</button>
+<button class="btn p sm">Nav CTA · sm</button>
+<button class="btn p" disabled style="opacity:.45;cursor:default">Requested ✓</button>
+</body></html>

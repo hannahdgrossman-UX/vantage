@@ -1,0 +1,200 @@
+<!-- @dsCard group="Landing page" viewport="1280x800" subtitle="Editorial landing — canonical Vantage surface" name="Landing page" -->
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<link rel="stylesheet" href="../../styles.css">
+<style>
+  html{scroll-behavior:smooth}
+  body{margin:0;background:var(--paper);color:var(--ink);font-family:var(--font-body);-webkit-font-smoothing:antialiased;overflow-x:hidden}
+  a{color:var(--ink);text-decoration:none}
+  a:hover{color:var(--terracotta)}
+  ::selection{background:var(--selection)}
+  input::placeholder{color:var(--ink-faint)}
+  .eyebrow{font-size:var(--eyebrow-size);letter-spacing:var(--eyebrow-tracking);text-transform:uppercase;color:var(--terracotta);font-weight:700;margin:0 0 16px}
+  .h2{font-family:var(--font-display);font-weight:400;font-size:var(--text-h2);letter-spacing:var(--tracking-display);line-height:1.12;margin:0}
+  .btn{padding:var(--btn-pad);border-radius:var(--radius-pill);border:none;background:var(--ink);color:var(--on-dark);font-size:15px;font-weight:600;font-family:var(--font-body);cursor:pointer;transition:background .2s;white-space:nowrap}
+  .btn:hover{background:var(--terracotta)}
+  .inp{flex:1 1 240px;padding:var(--input-pad);border-radius:var(--radius-pill);border:1px solid var(--border-strong);background:var(--paper-raised);font-size:15px;font-family:var(--font-body);outline:none;color:var(--ink)}
+  .tile{background:var(--paper);border:1px solid var(--border);border-radius:var(--radius-tile);padding:var(--tile-pad);display:flex;flex-direction:column;gap:12px;transition:transform .25s,box-shadow .25s}
+  .tile:hover{transform:translateY(-4px);box-shadow:var(--shadow-hover)}
+  .chip{flex:none;border-radius:var(--radius-chip);color:var(--chip-fg);display:grid;place-items:center;font-weight:700}
+  .navlink{opacity:.75;font-size:14px;font-weight:500}.navlink:hover{opacity:1}
+  section{padding:var(--section-pad-y) var(--section-pad-x)}
+</style>
+</head>
+<body>
+
+<header style="position:sticky;top:0;z-index:80;display:flex;align-items:center;justify-content:space-between;padding:18px clamp(20px,5vw,56px);background-color:#F5F1E8F5">
+  <span style="display:flex;align-items:flex-end;gap:4px">
+    <img src="../../assets/vantage-mark.svg" width="30" height="30" style="padding-bottom:4px" alt="">
+    <span style="font-family:var(--font-display);font-size:26px;font-weight:500;letter-spacing:-0.01em">Vantage</span>
+  </span>
+  <nav style="display:flex;align-items:center;gap:clamp(14px,3vw,32px)">
+    <a class="navlink" href="#sources">Sources</a>
+    <a class="navlink" href="#how">How it works</a>
+    <a class="navlink" href="#pricing">Pricing</a>
+    <a href="#waitlist" style="background:var(--ink);color:var(--on-dark);padding:10px 20px;border-radius:var(--radius-pill);font-weight:600;font-size:14px;white-space:nowrap">Request early access</a>
+  </nav>
+</header>
+
+<section style="position:relative;min-height:88vh;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;overflow:hidden">
+  <div aria-hidden="true" style="position:absolute;inset:0;pointer-events:none;background:var(--wash-sky)"></div>
+  <div style="position:relative;max-width:880px;animation:rise .9s var(--ease-rise) both">
+    <p class="eyebrow" style="margin-bottom:22px">One clear view · everything you follow</p>
+    <h1 style="font-family:var(--font-display);font-weight:400;font-size:var(--text-hero);line-height:var(--leading-tight);letter-spacing:var(--tracking-display);margin:0">Solving for the 24‑hour Attention Economy through <em style="color:var(--terracotta)">Selective Elevation</em>.</h1>
+    <p style="font-size:var(--text-lede);line-height:1.6;color:var(--ink-soft);max-width:620px;margin:28px auto 0">Check Vantage at any moment and it elevates what's relevant <em>right now</em> — dinner ideas and movie times at 5pm, Partiful invites and your calendar on the weekend. Everything else waits.</p>
+    <form class="cap" style="display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:36px auto 0;max-width:520px">
+      <input class="inp" type="email" required placeholder="you@example.com">
+      <button class="btn" type="submit">Request early access</button>
+    </form>
+    <p class="ok" hidden style="margin:14px 0 0;font-size:14px;color:var(--success);font-weight:600">You're on the list — we'll be in touch soon.</p>
+  </div>
+</section>
+
+<section id="sources" style="background:var(--paper-raised);border-top:1px solid var(--border-section);border-bottom:1px solid var(--border-section)">
+  <div style="max-width:1180px;margin:0 auto">
+    <div style="display:flex;flex-wrap:wrap;align-items:flex-end;justify-content:space-between;gap:20px;margin-bottom:48px">
+      <h2 class="h2" style="max-width:520px">Every stream you already follow, in one place.</h2>
+      <p style="font-size:15px;line-height:1.6;color:var(--ink-soft);max-width:380px;margin:0">Connect once. Vantage keeps reading so you don't have to keep checking.</p>
+    </div>
+    <div id="tileGrid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(150px,1fr));gap:14px"></div>
+  </div>
+</section>
+
+<section>
+  <div style="max-width:1100px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:clamp(32px,5vw,72px);align-items:center">
+    <div>
+      <p class="eyebrow">The right things, at the right time</p>
+      <h2 class="h2">Open it at 5pm, and it knows it's 5pm.</h2>
+      <p style="font-size:16px;line-height:1.65;color:var(--ink-soft);margin:20px 0 0">Vantage re-ranks for the moment you check it. Weekday evening? Dinner recipes, nearby movie showtimes, tonight's plans. Saturday morning? Your calendar, a Partiful invite worth an RSVP, and the DIY project you saved.</p>
+    </div>
+    <div style="background:var(--paper-raised);border:1px solid var(--border);border-radius:var(--radius-card);box-shadow:var(--shadow-card);overflow:hidden">
+      <div style="display:flex;align-items:center;justify-content:space-between;padding:14px 18px;border-bottom:1px solid #eee5d2">
+        <span style="font-family:var(--font-display);font-size:17px;font-weight:500">Your Vantage · 5:07pm</span>
+        <span style="font-size:11px;color:var(--ink-muted);letter-spacing:.1em;text-transform:uppercase">5 elevated · 312 held back</span>
+      </div>
+      <div id="feedList" style="padding:14px;display:flex;flex-direction:column;gap:10px"></div>
+    </div>
+  </div>
+</section>
+
+<section style="position:relative;height:420px;overflow:hidden;display:flex;align-items:center;justify-content:center;text-align:center;padding:0">
+  <div aria-hidden="true" style="position:absolute;inset:0;background-image:url('../../assets/vista.png');background-size:cover;background-position:center 65%"></div>
+  <div aria-hidden="true" style="position:absolute;inset:0;background:var(--scrim-photo)"></div>
+  <div style="position:relative;max-width:760px;padding:0 24px;color:var(--on-dark)">
+    <p style="font-size:12px;letter-spacing:.24em;text-transform:uppercase;font-weight:700;color:var(--peach);margin:0 0 18px;text-shadow:0 1px 8px rgba(24,16,10,.5)">Why "Vantage"</p>
+    <h2 style="font-family:var(--font-display);font-weight:400;font-size:var(--text-h2-vista);line-height:1.08;letter-spacing:-0.02em;margin:0;text-shadow:0 2px 18px rgba(24,16,10,.55)">A few things stand above the noise.<br><em>See those first.</em></h2>
+  </div>
+</section>
+
+<section id="how" style="background:var(--umber);color:var(--on-dark)">
+  <div style="max-width:1100px;margin:0 auto">
+    <h2 class="h2" style="color:var(--on-dark);margin-bottom:56px;max-width:560px">Selective Elevation, in three steps.</h2>
+    <div id="stepGrid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:clamp(24px,3vw,44px)"></div>
+  </div>
+</section>
+
+<section id="pricing" style="background:var(--paper-raised);border-top:1px solid var(--border-section)">
+  <div style="max-width:900px;margin:0 auto">
+    <h2 class="h2" style="text-align:center;margin-bottom:52px">Simple pricing, when we launch</h2>
+    <div id="planGrid" style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px;align-items:stretch"></div>
+    <p style="text-align:center;font-size:13px;color:var(--ink-muted);margin:26px 0 0">Early-access members lock in founder pricing for life.</p>
+  </div>
+</section>
+
+<section id="waitlist" style="position:relative;text-align:center;overflow:hidden;padding-top:130px;padding-bottom:130px">
+  <div aria-hidden="true" style="position:absolute;inset:0;pointer-events:none;background:radial-gradient(50% 60% at 50% 100%, rgba(180,85,45,.09), transparent)"></div>
+  <div style="position:relative;max-width:620px;margin:0 auto">
+    <h2 style="font-family:var(--font-display);font-weight:400;font-size:clamp(32px,4.2vw,56px);letter-spacing:-.02em;margin:0">Get your attention back.</h2>
+    <p style="font-size:16px;line-height:1.6;color:var(--ink-soft);margin:18px 0 0">We're onboarding a small group each week. Add your email and we'll hold your place in line.</p>
+    <form class="cap" style="display:flex;flex-wrap:wrap;justify-content:center;gap:10px;margin:32px auto 0;max-width:520px">
+      <input class="inp" type="email" required placeholder="you@example.com">
+      <button class="btn" type="submit" style="background:var(--terracotta)">Request early access</button>
+    </form>
+    <p class="ok" hidden style="margin:14px 0 0;font-size:14px;color:var(--success);font-weight:600">You're on the list — we'll be in touch soon.</p>
+  </div>
+</section>
+
+<footer style="padding:40px var(--section-pad-x);border-top:1px solid var(--border-section);display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px">
+  <span style="display:flex;align-items:center;gap:10px">
+    <span style="display:flex;align-items:flex-end;gap:4px">
+      <img src="../../assets/vantage-mark.svg" width="22" height="22" style="padding-bottom:4px" alt="">
+      <span style="font-family:var(--font-display);font-size:20px;font-weight:500">Vantage</span>
+    </span>
+    <span style="font-size:12px;color:var(--ink-muted)">© 2026 · One Clear View</span>
+  </span>
+  <nav style="display:flex;gap:22px;font-size:13px;color:var(--ink-soft)">
+    <a href="#sources" style="opacity:.8">Sources</a>
+    <a href="#how" style="opacity:.8">How it works</a>
+    <a href="#pricing" style="opacity:.8">Pricing</a>
+    <a href="#waitlist" style="opacity:.8">Early access</a>
+  </nav>
+</footer>
+
+<script>
+const sources = [
+  ["--chip-instagram","Ig","Instagram","Social"],["--chip-youtube","Yt","YouTube","Video"],
+  ["--chip-x","X","X","Social"],["--chip-facebook","Fb","Facebook","Social"],
+  ["--chip-pinterest","Pi","Pinterest","Ideas"],["--chip-recipes","Rb","Recipe blogs","Food"],
+  ["--chip-diy","Dy","DIY sites","Projects"],["--chip-email","Em","Email","Newsletters"],
+  ["--chip-news","Nw","News","Headlines"],["--chip-weather","Wx","Weather","Forecast"],
+  ["--chip-x","Pf","Partiful","Plans"],["--chip-facebook","Ca","Calendar","Schedule"]
+];
+document.getElementById("tileGrid").innerHTML = sources.map(([c,l,n,k]) =>
+  `<div class="tile"><span class="chip" style="width:34px;height:34px;border-radius:10px;font-size:14px;background:var(${c})">${l}</span><div><div style="font-size:14px;font-weight:600">${n}</div><div style="font-size:12px;color:var(--ink-muted);margin-top:3px">${k}</div></div></div>`).join("");
+
+const feed = [
+  ["--chip-recipes","Rb","One-pan miso salmon — 25 min, uses what's in your fridge","Recipe blog · dinner tonight","Dinner"],
+  ["--chip-news","Mv","'The Long Field' at 7:40 — two blocks away, great reviews","Local showtimes · this evening","Tonight"],
+  ["--chip-pinterest","Pf","Sam's rooftop thing Saturday — 12 going, RSVP open","Partiful · this weekend","RSVP"],
+  ["--chip-email","Ca","Sunday 10am: farmers market with Dana","Calendar · weekend","Plans"]
+];
+document.getElementById("feedList").innerHTML = feed.map(([c,l,t,m,tag]) =>
+  `<div style="display:flex;gap:12px;align-items:center;background:var(--paper);border:1px solid var(--border-soft);border-radius:var(--radius-item);padding:12px 14px">
+    <span class="chip" style="width:30px;height:30px;font-size:12px;background:var(${c})">${l}</span>
+    <div style="min-width:0;flex:1"><div style="font-size:13.5px;font-weight:600;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">${t}</div><div style="font-size:11.5px;color:var(--ink-muted);margin-top:2px">${m}</div></div>
+    <span style="font-size:10px;font-weight:700;letter-spacing:.08em;color:var(--terracotta);background:var(--terracotta-tint);padding:4px 8px;border-radius:99px;flex:none">${tag}</span>
+  </div>`).join("") +
+  `<div style="text-align:center;padding:10px 0 4px;font-size:12px;color:var(--ink-muted);font-style:italic;font-family:var(--font-display)">— that's everything for now —</div>`;
+
+const steps = [
+  ["01","Connect your streams","Link your social accounts, newsletters, favorite blogs and news in about two minutes. Vantage reads everything so you can stop checking."],
+  ["02","It learns what you elevate","Every open, save and skip teaches the ranking. Loud doesn't win — relevant does. You can always peek behind the curtain."],
+  ["03","Check it whenever — it's ready","Morning briefing, 5pm dinner-and-plans, weekend mode with your calendar and invites. Whenever you open it, it's ranked for that moment — and it ends."]
+];
+document.getElementById("stepGrid").innerHTML = steps.map(([n,t,b]) =>
+  `<div style="border-top:1px solid var(--on-dark-line);padding-top:24px">
+    <div style="font-family:var(--font-display);font-size:44px;color:var(--terracotta-soft);line-height:1">${n}</div>
+    <h3 style="font-size:18px;font-weight:600;margin:16px 0 10px">${t}</h3>
+    <p style="font-size:14.5px;line-height:1.65;color:var(--on-dark-muted);margin:0">${b}</p>
+  </div>`).join("");
+
+const plans = [
+  { name:"Free", price:"$0", per:"forever", dark:false, cta:"Join the waitlist",
+    features:["Up to 5 connected sources","One daily briefing","7-day history"] },
+  { name:"Vantage Plus", price:"$6", per:"/month", dark:true, cta:"Request early access",
+    features:["Unlimited sources","Morning + evening briefings","Topic tuning & source snooze","Full archive & search"] }
+];
+document.getElementById("planGrid").innerHTML = plans.map(p =>
+  `<div style="background:${p.dark ? "var(--ink)" : "var(--paper)"};color:${p.dark ? "var(--on-dark)" : "var(--ink)"};border:1px solid var(--border);border-radius:var(--radius-card);padding:34px 30px;display:flex;flex-direction:column;gap:18px">
+    <div style="font-size:12px;letter-spacing:.18em;text-transform:uppercase;font-weight:700;opacity:.7">${p.name}</div>
+    <div style="display:flex;align-items:baseline;gap:6px"><span style="font-family:var(--font-display);font-size:46px">${p.price}</span><span style="font-size:14px;opacity:.65">${p.per}</span></div>
+    <ul style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:10px;font-size:14.5px;line-height:1.5">
+      ${p.features.map(f => `<li style="display:flex;gap:10px"><span style="color:var(--terracotta-dim)">—</span>${f}</li>`).join("")}
+    </ul>
+    <a href="#waitlist" style="margin-top:auto;text-align:center;padding:13px 22px;border-radius:99px;font-size:14px;font-weight:600;background:${p.dark ? "var(--terracotta)" : "transparent"};color:${p.dark ? "#fff" : "var(--ink)"};border:1px solid ${p.dark ? "var(--terracotta)" : "var(--border-outline-btn)"}">${p.cta}</a>
+  </div>`).join("");
+
+document.querySelectorAll("form.cap").forEach(f => {
+  f.addEventListener("submit", (e) => {
+    e.preventDefault();
+    f.querySelector("button").textContent = "Requested ✓";
+    const ok = f.parentElement.querySelector(".ok");
+    if (ok) ok.hidden = false;
+  });
+});
+</script>
+</body>
+</html>

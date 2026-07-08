@@ -1,0 +1,14 @@
+<!-- @dsCard group="Foundations" viewport="700x170" subtitle="Rise entrance, floaty idle, −4px hover lift, scroll parallax" name="Motion" -->
+<!DOCTYPE html><html><head><meta charset="utf-8"><link rel="stylesheet" href="../styles.css">
+<style>body{margin:0;font-family:var(--font-body);background:var(--paper);padding:20px 24px;display:flex;gap:20px;align-items:center}
+.m{background:var(--paper-raised);border:1px solid var(--border);border-radius:14px;flex:1;height:96px;display:flex;flex-direction:column;justify-content:center;align-items:center;gap:6px;font-size:12px;font-weight:600;color:var(--ink)}
+.m span{font-size:10px;font-family:ui-monospace,Menlo,monospace;color:var(--ink-muted);font-weight:400;text-align:center;padding:0 8px}
+.rise{animation:rise 0.9s var(--ease-rise) both}
+.fl{animation:floaty 3s ease-in-out infinite}
+.hv{transition:transform var(--transition-hover), box-shadow var(--transition-hover)}
+.hv:hover{transform:translateY(-4px);box-shadow:var(--shadow-hover)}</style></head><body>
+<div class="m rise">Rise<span>entrance · 0.9s · var(--ease-rise)</span></div>
+<div class="m fl">Floaty<span>idle drift · 3s loop</span></div>
+<div class="m hv">Hover me<span>lift −4px + shadow · 0.25s</span></div>
+<div class="m">Parallax<span>translateY(calc(var(--sy) × depth))<br>depths −0.34 … −0.05</span></div>
+</body></html>

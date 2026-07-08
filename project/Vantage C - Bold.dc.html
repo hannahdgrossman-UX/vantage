@@ -1,0 +1,295 @@
+<!DOCTYPE html>
+<html>
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<script src="./support.js"></script>
+</head>
+<body>
+<x-dc>
+<helmet>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin="anonymous">
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,500;12..96,700;12..96,800&amp;family=Instrument+Sans:wght@400;500;600;700&amp;display=swap" rel="stylesheet">
+<style>
+html{scroll-behavior:smooth}
+body{margin:0;background:#f2efe9;color:#161513;font-family:'Instrument Sans',sans-serif;-webkit-font-smoothing:antialiased;overflow-x:hidden}
+a{color:#161513;text-decoration:none}
+a:hover{color:#e04e2a}
+::selection{background:#ffd84d}
+@keyframes rise{from{opacity:0;transform:translateY(28px)}to{opacity:1;transform:translateY(0)}}
+@keyframes marquee{from{transform:translateX(0)}to{transform:translateX(-50%)}}
+input::placeholder{color:#8f887c}
+</style>
+</helmet>
+
+<div style="min-height:100vh">
+
+<!-- Direction switcher -->
+<div style="position:fixed;bottom:18px;left:50%;transform:translateX(-50%);z-index:90;display:flex;gap:6px;background:#161513;padding:6px 8px;border-radius:99px;box-shadow:0 6px 24px rgba(22,21,19,0.3)">
+  <a href="Vantage A — Editorial.dc.html" style="color:#b3aca0;font-size:11px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;padding:5px 10px" style-hover="color:#ffffff">A · Editorial</a>
+  <a href="Vantage B — Dark.dc.html" style="color:#b3aca0;font-size:11px;font-weight:600;letter-spacing:0.08em;text-transform:uppercase;padding:5px 10px" style-hover="color:#ffffff">B · Dark</a>
+  <span style="color:#161513;font-size:11px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase;padding:5px 10px;background:#ffd84d;border-radius:99px">C · Bold</span>
+</div>
+
+<!-- Nav -->
+<header style="position:fixed;top:0;left:0;right:0;z-index:80;display:flex;align-items:center;justify-content:space-between;padding:14px clamp(20px,5vw,48px);background:#f2efe9;border-bottom:2px solid #161513">
+  <span style="font-family:'Bricolage Grotesque',sans-serif;font-size:24px;font-weight:800;letter-spacing:-0.02em;text-transform:uppercase">Vantage</span>
+  <nav style="display:flex;align-items:center;gap:clamp(12px,3vw,28px);font-size:13.5px;font-weight:600">
+    <a href="#sources">Sources</a>
+    <a href="#how">How</a>
+    <a href="#pricing">Pricing</a>
+    <a href="#waitlist" style="background:#e04e2a;color:#fff;padding:10px 18px;border-radius:0;border:2px solid #161513;box-shadow:3px 3px 0 #161513;font-weight:700" style-hover="background:#161513;color:#ffd84d">Early access →</a>
+  </nav>
+</header>
+
+<!-- HERO -->
+<section data-screen-label="Hero" style="position:relative;min-height:100vh;display:flex;flex-direction:column;justify-content:center;padding:150px clamp(20px,6vw,72px) 90px;overflow:hidden">
+  <!-- giant parallax shapes -->
+  <div aria-hidden="true" style="position:absolute;top:8%;right:-6%;width:clamp(220px,30vw,460px);aspect-ratio:1;border-radius:50%;background:#ffd84d;border:3px solid #161513;transform:translateY(calc(var(--sy,0) * -0.2px));z-index:0"></div>
+  <div aria-hidden="true" style="position:absolute;bottom:4%;left:-4%;width:clamp(160px,20vw,320px);aspect-ratio:1;background:#e04e2a;border:3px solid #161513;transform:translateY(calc(var(--sy,0) * -0.32px)) rotate(12deg);z-index:0"></div>
+  <div aria-hidden="true" style="position:absolute;top:16%;left:10%;width:clamp(80px,9vw,140px);aspect-ratio:1;background:#3d6bce;border:3px solid #161513;border-radius:50%;transform:translateY(calc(var(--sy,0) * -0.12px));z-index:0"></div>
+
+  <div style="position:relative;z-index:1;max-width:1100px;animation:rise 0.9s cubic-bezier(0.2,0.7,0.2,1) both">
+    <div style="display:inline-block;background:#161513;color:#ffd84d;font-size:12px;font-weight:700;letter-spacing:0.16em;text-transform:uppercase;padding:8px 16px;margin-bottom:26px;transform:rotate(-1.5deg)">The 24-hour Attention Economy, solved</div>
+    <h1 style="font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:clamp(44px,8vw,110px);line-height:0.98;letter-spacing:-0.03em;margin:0;text-transform:uppercase">Selective<br>Elevation<span style="color:#e04e2a">.</span></h1>
+    <p style="font-size:clamp(16px,1.8vw,22px);line-height:1.5;font-weight:500;max-width:560px;margin:28px 0 0">Ten feeds shout at you all day. Vantage reads them all — Instagram, YouTube, X, your inbox, recipe blogs, the weather — and hands you the five things that matter.</p>
+    <form onSubmit="{{ onHeroSubmit }}" style="display:flex;flex-wrap:wrap;gap:12px;margin:36px 0 0;max-width:560px">
+      <input type="email" required="required" placeholder="you@example.com" value="{{ heroEmail }}" onChange="{{ onHeroEmail }}" style="flex:1 1 250px;padding:16px 20px;border:2px solid #161513;background:#fff;font-size:15px;font-weight:500;font-family:'Instrument Sans',sans-serif;outline:none;color:#161513;box-shadow:3px 3px 0 #161513"></input>
+      <button type="submit" style="padding:16px 28px;border:2px solid #161513;background:#ffd84d;color:#161513;font-size:15px;font-weight:700;font-family:'Instrument Sans',sans-serif;cursor:pointer;box-shadow:3px 3px 0 #161513;transition:transform 0.15s, box-shadow 0.15s" style-hover="transform:translate(2px,2px);box-shadow:1px 1px 0 #161513">{{ heroCta }}</button>
+    </form>
+    <sc-if value="{{ heroDone }}" hint-placeholder-val="{{ false }}">
+      <p style="margin:14px 0 0;font-size:14px;font-weight:700;color:#2e7d43">You're in line. We'll shout (once, quietly) when it's your turn.</p>
+    </sc-if>
+  </div>
+</section>
+
+<!-- MARQUEE of sources -->
+<div id="sources" data-screen-label="Sources" style="border-top:2px solid #161513;border-bottom:2px solid #161513;background:#161513;overflow:hidden;padding:14px 0">
+  <div style="display:flex;gap:40px;width:max-content;animation:marquee 22s linear infinite">
+    <sc-for list="{{ marquee }}" as="m" hint-placeholder-count="20">
+      <span style="color:#f2efe9;font-family:'Bricolage Grotesque',sans-serif;font-size:18px;font-weight:700;text-transform:uppercase;letter-spacing:0.06em;display:flex;align-items:center;gap:40px;white-space:nowrap">{{ m }}<span style="color:#e04e2a">✺</span></span>
+    </sc-for>
+  </div>
+</div>
+
+<!-- SOURCES GRID -->
+<section style="padding:110px clamp(20px,6vw,72px)">
+  <div style="max-width:1180px;margin:0 auto">
+    <h2 style="font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:clamp(32px,4.4vw,60px);letter-spacing:-0.02em;line-height:1;margin:0 0 48px;text-transform:uppercase;max-width:720px">Every stream you follow. One place<span style="color:#e04e2a">.</span></h2>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:0;border:2px solid #161513">
+      <sc-for list="{{ sources }}" as="s" hint-placeholder-count="10">
+        <div style="background:{{ s.bg }};border:1px solid #161513;padding:26px 20px;display:flex;flex-direction:column;gap:14px;min-height:120px;transition:background 0.2s" style-hover="background:#ffd84d">
+          <span style="font-family:'Bricolage Grotesque',sans-serif;font-size:24px;font-weight:800">{{ s.letter }}</span>
+          <div>
+            <div style="font-size:14px;font-weight:700">{{ s.name }}</div>
+            <div style="font-size:12px;color:#6d675c;margin-top:2px">{{ s.kind }}</div>
+          </div>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+</section>
+
+<!-- PRODUCT PREVIEW -->
+<section data-screen-label="Product preview" style="position:relative;padding:110px clamp(20px,6vw,72px);background:#3d6bce;border-top:2px solid #161513;border-bottom:2px solid #161513;overflow:hidden">
+  <div aria-hidden="true" style="position:absolute;top:-40px;right:8%;width:180px;aspect-ratio:1;background:#ffd84d;border:3px solid #161513;border-radius:50%;transform:translateY(calc(var(--sy,0) * -0.1px))"></div>
+  <div style="position:relative;max-width:1120px;margin:0 auto;display:grid;grid-template-columns:repeat(auto-fit,minmax(300px,1fr));gap:clamp(32px,5vw,72px);align-items:center">
+    <div style="color:#f2efe9">
+      <div style="display:inline-block;background:#ffd84d;color:#161513;font-size:12px;font-weight:700;letter-spacing:0.14em;text-transform:uppercase;padding:6px 14px;border:2px solid #161513;margin-bottom:20px;transform:rotate(1.5deg)">The elevated feed</div>
+      <h2 style="font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:clamp(32px,4vw,56px);letter-spacing:-0.02em;line-height:1;margin:0;text-transform:uppercase">Five things,<br>not five hundred.</h2>
+      <p style="font-size:16px;line-height:1.6;margin:22px 0 0;max-width:460px;color:#dbe4f5">Your briefing opens ranked and finished. The one video worth 12 minutes. The email that needs a reply. Tonight's recipe. Rain at 4pm. Then it ends — on purpose.</p>
+      <div style="display:flex;flex-direction:column;gap:10px;margin-top:26px">
+        <sc-for list="{{ points }}" as="pt" hint-placeholder-count="3">
+          <div style="display:flex;gap:12px;align-items:baseline;font-size:15px;font-weight:500"><span style="background:#f2efe9;color:#161513;font-weight:800;padding:1px 8px;border:2px solid #161513">{{ pt.n }}</span>{{ pt.text }}</div>
+        </sc-for>
+      </div>
+    </div>
+    <div style="position:relative">
+      <div style="background:#f2efe9;border:3px solid #161513;box-shadow:8px 8px 0 #161513;transform:translateY(calc(var(--sy,0) * -0.04px)) rotate(-1deg)">
+        <div style="display:flex;align-items:center;justify-content:space-between;padding:14px 18px;border-bottom:2px solid #161513;background:#ffd84d">
+          <span style="font-family:'Bricolage Grotesque',sans-serif;font-size:16px;font-weight:800;text-transform:uppercase">Today's Vantage</span>
+          <span style="font-size:11px;font-weight:700;letter-spacing:0.08em;text-transform:uppercase">5 up · 312 held</span>
+        </div>
+        <div style="padding:14px;display:flex;flex-direction:column;gap:10px">
+          <sc-for list="{{ feed }}" as="f" hint-placeholder-count="4">
+            <div style="display:flex;gap:12px;align-items:center;background:#fff;border:2px solid #161513;padding:12px 14px">
+              <span style="width:30px;height:30px;flex:none;background:{{ f.bg }};border:2px solid #161513;display:grid;place-items:center;font-size:12px;font-weight:800;font-family:'Bricolage Grotesque',sans-serif">{{ f.letter }}</span>
+              <div style="min-width:0;flex:1">
+                <div style="font-size:13.5px;font-weight:700;white-space:nowrap;overflow:hidden;text-overflow:ellipsis">{{ f.title }}</div>
+                <div style="font-size:11.5px;color:#6d675c;margin-top:2px">{{ f.meta }}</div>
+              </div>
+              <span style="font-size:10px;font-weight:800;letter-spacing:0.06em;text-transform:uppercase;background:#e04e2a;color:#fff;padding:4px 8px;border:2px solid #161513;flex:none">{{ f.tag }}</span>
+            </div>
+          </sc-for>
+          <div style="text-align:center;padding:8px 0 2px;font-size:12px;font-weight:700;text-transform:uppercase;letter-spacing:0.1em;color:#6d675c">— that's it. go outside —</div>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- HOW IT WORKS -->
+<section id="how" data-screen-label="How it works" style="padding:110px clamp(20px,6vw,72px)">
+  <div style="max-width:1100px;margin:0 auto">
+    <h2 style="font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:clamp(32px,4.4vw,60px);letter-spacing:-0.02em;line-height:1;margin:0 0 52px;text-transform:uppercase">How it works<span style="color:#e04e2a">.</span></h2>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:0;border:2px solid #161513">
+      <sc-for list="{{ steps }}" as="st" hint-placeholder-count="3">
+        <div style="border:1px solid #161513;padding:32px 28px;background:{{ st.bg }}">
+          <div style="font-family:'Bricolage Grotesque',sans-serif;font-size:52px;font-weight:800;line-height:1;color:{{ st.numColor }}">{{ st.n }}</div>
+          <h3 style="font-size:18px;font-weight:700;margin:18px 0 10px;color:{{ st.fg }}">{{ st.title }}</h3>
+          <p style="font-size:14.5px;line-height:1.6;margin:0;color:{{ st.sub }}">{{ st.body }}</p>
+        </div>
+      </sc-for>
+    </div>
+  </div>
+</section>
+
+<!-- TESTIMONIALS -->
+<section data-screen-label="Testimonials" style="padding:0 clamp(20px,6vw,72px) 110px">
+  <div style="max-width:1100px;margin:0 auto">
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:20px">
+      <sc-for list="{{ quotes }}" as="q" hint-placeholder-count="3">
+        <figure style="margin:0;background:#fff;border:2px solid #161513;box-shadow:5px 5px 0 #161513;padding:28px 26px;display:flex;flex-direction:column;gap:18px;transform:rotate({{ q.rot }})">
+          <blockquote style="margin:0;font-size:16.5px;line-height:1.5;font-weight:500">“{{ q.text }}”</blockquote>
+          <figcaption style="display:flex;align-items:center;gap:12px;margin-top:auto">
+            <span style="width:34px;height:34px;background:{{ q.bg }};border:2px solid #161513;display:grid;place-items:center;font-size:12px;font-weight:800;font-family:'Bricolage Grotesque',sans-serif">{{ q.initials }}</span>
+            <span style="font-size:13px;color:#6d675c"><strong style="color:#161513">{{ q.name }}</strong> · {{ q.role }}</span>
+          </figcaption>
+        </figure>
+      </sc-for>
+    </div>
+  </div>
+</section>
+
+<!-- PRICING -->
+<section id="pricing" data-screen-label="Pricing" style="padding:110px clamp(20px,6vw,72px);background:#f2efe9;border-top:2px solid #161513">
+  <div style="max-width:920px;margin:0 auto">
+    <h2 style="font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:clamp(32px,4.4vw,60px);letter-spacing:-0.02em;line-height:1;margin:0 0 52px;text-transform:uppercase;text-align:center">Pricing<span style="color:#e04e2a">.</span></h2>
+    <div style="display:grid;grid-template-columns:repeat(auto-fit,minmax(270px,1fr));gap:24px;align-items:stretch">
+      <sc-for list="{{ plans }}" as="p" hint-placeholder-count="2">
+        <div style="background:{{ p.bg }};color:{{ p.fg }};border:3px solid #161513;box-shadow:6px 6px 0 #161513;padding:34px 30px;display:flex;flex-direction:column;gap:18px;transform:rotate({{ p.rot }})">
+          <div style="font-size:12px;letter-spacing:0.16em;text-transform:uppercase;font-weight:800">{{ p.name }}</div>
+          <div style="display:flex;align-items:baseline;gap:6px"><span style="font-family:'Bricolage Grotesque',sans-serif;font-size:56px;font-weight:800">{{ p.price }}</span><span style="font-size:14px;font-weight:600;opacity:0.7">{{ p.per }}</span></div>
+          <ul style="list-style:none;padding:0;margin:0;display:flex;flex-direction:column;gap:10px;font-size:14.5px;font-weight:500;line-height:1.5">
+            <sc-for list="{{ p.features }}" as="ft" hint-placeholder-count="3">
+              <li style="display:flex;gap:10px"><span style="font-weight:800">→</span>{{ ft }}</li>
+            </sc-for>
+          </ul>
+          <a href="#waitlist" style="margin-top:auto;text-align:center;padding:14px 22px;font-size:14px;font-weight:700;background:{{ p.btnBg }};color:{{ p.btnFg }};border:2px solid #161513;box-shadow:3px 3px 0 #161513;transition:transform 0.15s, box-shadow 0.15s" style-hover="transform:translate(2px,2px);box-shadow:1px 1px 0 #161513">{{ p.btn }}</a>
+        </div>
+      </sc-for>
+    </div>
+    <p style="text-align:center;font-size:13px;font-weight:600;color:#6d675c;margin:30px 0 0">Early-access members lock in founder pricing for life.</p>
+  </div>
+</section>
+
+<!-- WAITLIST -->
+<section id="waitlist" data-screen-label="Waitlist" style="position:relative;padding:130px clamp(20px,6vw,72px);background:#e04e2a;border-top:2px solid #161513;text-align:center;overflow:hidden">
+  <div aria-hidden="true" style="position:absolute;top:-60px;left:6%;width:160px;aspect-ratio:1;background:#ffd84d;border:3px solid #161513;border-radius:50%;transform:translateY(calc(var(--sy,0) * -0.08px))"></div>
+  <div aria-hidden="true" style="position:absolute;bottom:-50px;right:8%;width:130px;aspect-ratio:1;background:#3d6bce;border:3px solid #161513;transform:translateY(calc(var(--sy,0) * -0.14px)) rotate(18deg)"></div>
+  <div style="position:relative;max-width:660px;margin:0 auto;color:#fff">
+    <h2 style="font-family:'Bricolage Grotesque',sans-serif;font-weight:800;font-size:clamp(36px,5.4vw,72px);letter-spacing:-0.02em;line-height:0.98;margin:0;text-transform:uppercase">Get your attention back.</h2>
+    <p style="font-size:16px;line-height:1.6;font-weight:500;margin:20px 0 0;color:#ffe3d9">We're onboarding a small group each week. Add your email and we'll hold your place in line.</p>
+    <form onSubmit="{{ onFooterSubmit }}" style="display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin:32px auto 0;max-width:540px">
+      <input type="email" required="required" placeholder="you@example.com" value="{{ footEmail }}" onChange="{{ onFootEmail }}" style="flex:1 1 250px;padding:16px 20px;border:2px solid #161513;background:#fff;font-size:15px;font-weight:500;font-family:'Instrument Sans',sans-serif;outline:none;color:#161513;box-shadow:3px 3px 0 #161513"></input>
+      <button type="submit" style="padding:16px 28px;border:2px solid #161513;background:#ffd84d;color:#161513;font-size:15px;font-weight:700;font-family:'Instrument Sans',sans-serif;cursor:pointer;box-shadow:3px 3px 0 #161513;transition:transform 0.15s, box-shadow 0.15s" style-hover="transform:translate(2px,2px);box-shadow:1px 1px 0 #161513">{{ footCta }}</button>
+    </form>
+    <sc-if value="{{ footDone }}" hint-placeholder-val="{{ false }}">
+      <p style="margin:14px 0 0;font-size:14px;font-weight:700;color:#fff">You're in line. We'll shout (once, quietly) when it's your turn.</p>
+    </sc-if>
+  </div>
+</section>
+
+<!-- FOOTER -->
+<footer style="padding:36px clamp(20px,6vw,72px);background:#161513;color:#f2efe9;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:16px">
+  <div style="display:flex;align-items:baseline;gap:12px">
+    <span style="font-family:'Bricolage Grotesque',sans-serif;font-size:20px;font-weight:800;text-transform:uppercase">Vantage</span>
+    <span style="font-size:12px;color:#8f887c">© 2026 · One clear view</span>
+  </div>
+  <nav style="display:flex;gap:22px;font-size:13px;font-weight:600">
+    <a href="#sources" style="color:#b3aca0" style-hover="color:#ffd84d">Sources</a>
+    <a href="#how" style="color:#b3aca0" style-hover="color:#ffd84d">How</a>
+    <a href="#pricing" style="color:#b3aca0" style-hover="color:#ffd84d">Pricing</a>
+    <a href="#waitlist" style="color:#b3aca0" style-hover="color:#ffd84d">Early access</a>
+  </nav>
+</footer>
+
+</div>
+</x-dc>
+<script type="text/x-dc" data-dc-script data-props="{&quot;motion&quot;: {&quot;editor&quot;: &quot;range&quot;, &quot;default&quot;: 0.6, &quot;min&quot;: 0, &quot;max&quot;: 1.5, &quot;step&quot;: 0.1, &quot;tsType&quot;: &quot;number&quot;, &quot;section&quot;: &quot;Motion&quot;}}">
+class Component extends DCLogic {
+  state = { heroEmail: "", footEmail: "", heroDone: false, footDone: false };
+
+  componentDidMount() {
+    const motion = (this.props.motion ?? 0.6);
+    let ticking = false;
+    this._onScroll = () => {
+      if (ticking) return;
+      ticking = true;
+      requestAnimationFrame(() => {
+        document.documentElement.style.setProperty("--sy", String(window.scrollY * motion));
+        ticking = false;
+      });
+    };
+    window.addEventListener("scroll", this._onScroll, { passive: true });
+    this._onScroll();
+  }
+  componentWillUnmount() {
+    window.removeEventListener("scroll", this._onScroll);
+  }
+
+  renderVals() {
+    const names = ["Instagram", "YouTube", "X", "Facebook", "Pinterest", "Recipe blogs", "DIY sites", "Email", "News", "Weather"];
+    const marquee = [...names, ...names];
+    const tints = ["#fff", "#f2efe9", "#fff", "#f2efe9", "#fff", "#f2efe9", "#fff", "#f2efe9", "#fff", "#f2efe9"];
+    const kinds = ["Social", "Video", "Social", "Social", "Ideas", "Food", "Projects", "Newsletters", "Headlines", "Forecast"];
+    const letters = ["Ig", "Yt", "X", "Fb", "Pi", "Rb", "Dy", "Em", "Nw", "Wx"];
+    const sources = names.map((name, i) => ({ name, kind: kinds[i], letter: letters[i], bg: tints[i] }));
+    const feed = [
+      { bg: "#ffd84d", letter: "Yt", title: "The 12-minute video your three group chats shared", meta: "YouTube · 12 min", tag: "Up" },
+      { bg: "#3d6bce", letter: "Em", title: "Reply needed: Saturday plans from Dana",            meta: "Email · 2 min read", tag: "Reply" },
+      { bg: "#e04e2a", letter: "Rb", title: "One-pan miso salmon — uses what's in your fridge",  meta: "Recipe blog · 25 min cook", tag: "Eat" },
+      { bg: "#f2efe9", letter: "Wx", title: "Rain starts 4:10pm — leave early or pack a shell",  meta: "Weather · heads-up", tag: "Now" }
+    ];
+    const points = [
+      { n: "1", text: "Ranked by what you actually open, not what shouts loudest" },
+      { n: "2", text: "Snooze a source, and it politely goes quiet" },
+      { n: "3", text: "Done in ten minutes — the feed literally ends" }
+    ];
+    const steps = [
+      { n: "01", bg: "#fff",     fg: "#161513", sub: "#6d675c", numColor: "#e04e2a", title: "Connect your streams", body: "Link your socials, newsletters, blogs and news in about two minutes. Vantage reads everything so you can stop checking." },
+      { n: "02", bg: "#ffd84d",  fg: "#161513", sub: "#5d5748", numColor: "#161513", title: "It learns what you elevate", body: "Every open, save and skip teaches the ranking. Loud doesn't win — relevant does." },
+      { n: "03", bg: "#161513",  fg: "#f2efe9", sub: "#b3aca0", numColor: "#ffd84d", title: "Read it. Then leave.", body: "A short, finished feed — morning and evening. When you reach the end, you're actually done." }
+    ];
+    const quotes = [
+      { text: "I went from checking six apps before coffee to reading one screen. I genuinely forgot Facebook existed for a week.", initials: "MK", name: "Maya K.", role: "Product designer", bg: "#ffd84d", rot: "-1deg" },
+      { text: "It surfaced a recipe, a hardware-store sale and my aunt's post in one briefing. Nothing else did that.", initials: "JT", name: "James T.", role: "Weekend DIYer", bg: "#3d6bce", rot: "0.8deg" },
+      { text: "The 'held back' counter is weirdly calming. 300 things I didn't need to see, and I didn't.", initials: "AR", name: "Ana R.", role: "Newsletter writer", bg: "#e04e2a", rot: "-0.6deg" }
+    ];
+    const plans = [
+      { name: "Free", price: "$0", per: "forever", bg: "#fff", fg: "#161513", rot: "-0.6deg",
+        btnBg: "#f2efe9", btnFg: "#161513", btn: "Join the waitlist",
+        features: ["Up to 5 connected sources", "One daily briefing", "7-day history"] },
+      { name: "Vantage Plus", price: "$6", per: "/month", bg: "#161513", fg: "#f2efe9", rot: "0.8deg",
+        btnBg: "#ffd84d", btnFg: "#161513", btn: "Request early access",
+        features: ["Unlimited sources", "Morning + evening briefings", "Topic tuning & source snooze", "Full archive & search"] }
+    ];
+    return {
+      marquee, sources, feed, points, steps, quotes, plans,
+      heroEmail: this.state.heroEmail,
+      footEmail: this.state.footEmail,
+      heroDone: this.state.heroDone,
+      footDone: this.state.footDone,
+      heroCta: this.state.heroDone ? "Requested ✓" : "Request early access",
+      footCta: this.state.footDone ? "Requested ✓" : "Request early access",
+      onHeroEmail: (e) => this.setState({ heroEmail: e.target.value }),
+      onFootEmail: (e) => this.setState({ footEmail: e.target.value }),
+      onHeroSubmit: (e) => { e.preventDefault(); this.setState({ heroDone: true }); },
+      onFooterSubmit: (e) => { e.preventDefault(); this.setState({ footDone: true }); }
+    };
+  }
+}
+</script>
+</body>
+</html>

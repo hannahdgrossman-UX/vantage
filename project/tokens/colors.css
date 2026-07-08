@@ -1,0 +1,54 @@
+:root {
+  /* ── Base palette ─────────────────────────────── */
+  --paper: #f5f1e8;            /* page background */
+  --paper-raised: #fbf8f1;     /* cards, inputs, raised surfaces */
+  --ink: #211d16;              /* primary text, primary buttons */
+  --ink-soft: #5c5342;         /* secondary text */
+  --ink-muted: #8a8172;        /* metadata, captions */
+  --ink-faint: #9a917f;        /* placeholders */
+  --umber: #2c1d12;            /* dark section background, logo pillars */
+
+  --terracotta: #b4552d;       /* primary accent */
+  --terracotta-soft: #e09a6a;  /* accent on dark surfaces */
+  --terracotta-dim: #d98d63;   /* accent details on dark */
+  --terracotta-tint: rgba(180, 85, 45, 0.1);  /* tag fills */
+  --peach: #f0c9a8;            /* eyebrow text over photography */
+  --sky: #5898c1;              /* desert-sky wash (backgrounds only) */
+  --success: #3f7d4e;          /* confirmations */
+
+  /* ── Borders & lines ──────────────────────────── */
+  --border: #e3dbc9;           /* default card/tile border */
+  --border-section: #e8e0cf;   /* section dividers */
+  --border-soft: #ece4d2;      /* nested cards */
+  --border-strong: #d8cfba;    /* inputs */
+  --border-outline-btn: #c9bfa8;
+
+  --selection: #e8d9c3;
+
+  /* ── On-dark (umber sections) ─────────────────── */
+  --on-dark: #f5f1e8;
+  --on-dark-muted: #cfc6b4;
+  --on-dark-line: rgba(245, 241, 232, 0.25);
+
+  /* ── Semantic aliases ─────────────────────────── */
+  --surface-page: var(--paper);
+  --surface-card: var(--paper-raised);
+  --surface-dark: var(--umber);
+  --text-body: var(--ink);
+  --text-secondary: var(--ink-soft);
+  --text-meta: var(--ink-muted);
+  --accent: var(--terracotta);
+
+  /* ── Source chip palette (earthy, per source) ─── */
+  --chip-instagram: #b4552d;
+  --chip-youtube: #8a3324;
+  --chip-x: #211d16;
+  --chip-facebook: #5c5342;
+  --chip-pinterest: #a04a2a;
+  --chip-recipes: #7a6a3a;
+  --chip-diy: #6b5b45;
+  --chip-email: #4a5568;
+  --chip-news: #3d3729;
+  --chip-weather: #4a6b7a;
+  --chip-fg: #fbf8f1;
+}

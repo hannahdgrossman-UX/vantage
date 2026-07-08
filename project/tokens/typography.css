@@ -1,0 +1,28 @@
+:root {
+  /* ── Families ─────────────────────────────────── */
+  --font-display: 'Newsreader', serif;   /* headlines, prices, quotes — weight 400, tight tracking */
+  --font-body: 'Archivo', sans-serif;    /* everything else */
+
+  /* ── Display scale (responsive) ───────────────── */
+  --text-hero: clamp(40px, 6.4vw, 84px);      /* h1 · 400 · 1.04 · -0.02em */
+  --text-h2: clamp(30px, 3.6vw, 48px);        /* section h2 · 400 · 1.1 · -0.02em */
+  --text-h2-vista: clamp(30px, 4.4vw, 58px);  /* over photography */
+  --text-price: 46px;                          /* pricing figures */
+  --text-quote: 19px;                          /* testimonial, italic, 1.45 */
+
+  /* ── Body scale ───────────────────────────────── */
+  --text-lede: clamp(16px, 1.6vw, 20px);  /* hero subcopy · 1.6 */
+  --text-body-size: 16px;                 /* paragraphs · 1.6–1.65 */
+  --text-ui: 14px;                        /* nav, buttons (15px in forms) */
+  --text-small: 13px;                     /* captions, attributions */
+  --text-meta-size: 11.5px;               /* feed metadata */
+
+  /* ── Eyebrow (signature style) ────────────────── */
+  --eyebrow-size: 12px;                   /* 700 · uppercase · 0.22em tracking · terracotta */
+  --eyebrow-tracking: 0.22em;
+
+  --leading-tight: 1.04;
+  --leading-heading: 1.12;
+  --leading-body: 1.6;
+  --tracking-display: -0.02em;
+}
